@@ -1,41 +1,36 @@
--- Proste SELECT-y demonstrujące działanie bazy
+-- Proste SELECT-y demonstrujace dzialanie bazy
 
--- 1. Lista użytkowników
-SELECT id, name, username, role, active FROM users ORDER BY id;
+-- 1. Lista uzytkownikow
+SELECT id, name, username, role FROM users ORDER BY id;
 
--- 2. Katalog komponentów
-SELECT id, name, part_number, min_qty FROM components ORDER BY id;
+-- 2. Katalog komponentow
+SELECT id, name, part_number, description FROM components ORDER BY id;
 
--- 3. Stan magazynowy z relacjami do komponentów i użytkowników
+-- 3. Stan magazynowy z relacjami
 SELECT
     s.id,
     c.name AS component,
-    o.name AS owner,
-    h.name AS holder,
+    u.name AS owner,
     s.location,
     s.qty
 FROM stock s
 JOIN components c ON c.id = s.component_id
-JOIN users o ON o.id = s.owner_id
-JOIN users h ON h.id = s.holder_id
+JOIN users u ON u.id = s.owner_id
 ORDER BY s.id;
 
--- 4. Historia operacji z relacjami
+-- 4. Historia operacji
 SELECT
     m.id,
     m.ts,
     m.kind,
     c.name AS component,
-    owner.name AS owner,
-    from_h.name AS from_holder,
-    to_h.name AS to_holder,
+    u.name AS holder,
+    m.location,
     m.qty,
     m.note
 FROM movements m
 JOIN components c ON c.id = m.component_id
-JOIN users owner ON owner.id = m.owner_id
-LEFT JOIN users from_h ON from_h.id = m.from_holder_id
-LEFT JOIN users to_h ON to_h.id = m.to_holder_id
+JOIN users u ON u.id = m.holder_id
 ORDER BY m.ts, m.id;
 
 -- 5. Lista zakupowa
@@ -49,5 +44,5 @@ SELECT
     u.name AS created_by
 FROM order_items oi
 JOIN components c ON c.id = oi.component_id
-LEFT JOIN users u ON u.id = oi.created_by
+JOIN users u ON u.id = oi.created_by
 ORDER BY oi.id;

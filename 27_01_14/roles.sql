@@ -19,13 +19,13 @@ GRANT USAGE ON SCHEMA public TO app_user, app_moderator, app_admin;
 GRANT SELECT ON components, stock, movements, order_items TO app_user;
 GRANT INSERT ON components, movements, order_items TO app_user;
 GRANT INSERT, UPDATE ON stock TO app_user;
-GRANT UPDATE (qty, unit_cost, supplier, note, status) ON order_items TO app_user;
+GRANT UPDATE (qty, unit_cost, supplier, note, status, ordered_at, received_at) ON order_items TO app_user;
 GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO app_user;
 
--- app_moderator: rozszerzone zarządzanie
+-- app_moderator: rozszerzone zarzadzanie
 GRANT app_user TO app_moderator;
 GRANT INSERT, UPDATE, DELETE ON components, stock, order_items TO app_moderator;
 
--- app_admin: pełne uprawnienia
+-- app_admin: pelne uprawnienia
 GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO app_admin;
 GRANT ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public TO app_admin;
